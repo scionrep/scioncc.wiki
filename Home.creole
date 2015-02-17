@@ -1,0 +1,7 @@
+= SciON CC Documentation
+
+This is the main page of the SciON CC documentation.
+
+**See here for details:**
+
+* [[Core Concepts]]
