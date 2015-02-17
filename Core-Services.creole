@@ -1,0 +1,24 @@
+ScionCC provides a set of core services with specific functions, mostly targeted at maintaining a secure system with its users. Applications can add additional services, see [[Extension]].
+
+Core services include:
+
+* **resource_registry**:  Service used to create, read, update and delete persistent resources
+  (IonObjects).  Additionally, provides methods to manipulate
+  resource associations and resource life cycle state.
+* **resource_management**:  Service that manages resources and their lifecycle.
+  Also provides a resource discovery and query capability.
+* **system_management**: Allow operators to perform administrative actions throughout the system.
+* **org_management**: Services to define and administer a facility (synonymous Org, community), to enroll/remove members and to provide access to the resources of an Org to enrolled or affiliated entities (identities). Contains
+  contract and commitment repository
+* **identity_management**: Stores identities of users and resources, including bindings of internal
+  identities to external identities. Also stores metadata such as a user profile.
+* **directory**: Provides a lookup directory of important information of an Org.
+* **exchange_management**: Manages the Exchange, the secure messaging infrastructure, and its associated resources, such as Exchange Spaces, Names, Points and Brokers.
+* **policy_management**: Provides the interface to define and manage policy and a repository to store and retrieve policy and templates for policy definitions.
+* **process_dispatcher**: Service to create, read, update and delete process definitions and processes,
+  and manage process execution.  Process definitions represent executables. 
+  Processes represent the executing code within the system.
+
+=== See also:
+
+[[https://github.com/scionrep/scioncc/tree/master/defs/objects/services/core]]
