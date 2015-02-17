@@ -1,1 +1,0 @@
-Please see our external wiki on Confluence, [Confluence Wiki for OOICI](https://confluence.oceanobservatories.org/dashboard.action)
