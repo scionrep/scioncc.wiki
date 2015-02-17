@@ -1,8 +1,25 @@
-= SciON CC Documentation
+= SciON CC Home
 
-This is the main page of the SciON CC documentation.
+SciON provides an extensible Python application server, core frameworks and
+services for a variety of applications, including scientific observation,
+data streaming and signal processing.
 
-**See here for details:**
+SciON provides a message-driven, service-oriented scalable application
+deployment platform that can be extended to meet custom needs.
+
+SciON is (C) by individual contributors and open source under BSD license.
+Some parts are based on the Ocean Observatories Initiative Cyberinfrastructure (OOI CI)
+Integrated Observatory Network (ION), (C) The Regents of the University of California, 2010-2014,
+open source under BSD license.
+
+=== Documentation
 
 * [[Core Concepts]]
-* [[Confluence Wiki for OOICI|https://confluence.oceanobservatories.org/dashboard.action]]
+* [[Core Services]]
+* [[Usage]]
+* [[Deployment]]
+* [[Extension]]
+
+=== References
+
+* [[Partially outdated Wiki pages for OOI CI|https://confluence.oceanobservatories.org/display/CIDev/ION+R2+Documentation]]
