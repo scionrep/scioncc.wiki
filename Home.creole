@@ -5,4 +5,4 @@ This is the main page of the SciON CC documentation.
 **See here for details:**
 
 * [[Core Concepts]]
-** [[Confluence Wiki for OOICI|https://confluence.oceanobservatories.org/dashboard.action]]
+* [[Confluence Wiki for OOICI|https://confluence.oceanobservatories.org/dashboard.action]]
