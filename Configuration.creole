@@ -1,11 +1,11 @@
-System configuration is stored in files in YAML format. This is an easy to read format based on indentation to show containment in key-value pair structures and lists.
+# System configuration is stored in files in YAML format. This is an easy to read format based on indentation to show containment in key-value pair structures and lists.
 
 == Configuration Load Order
-
-1. res/config/pyon.yml
-2. res/config/pyon.local.yml (if provided)
-3. config YML file provided using pycc -c option (if provided)
-4. key=value arguments on pycc command line
+ 
+# res/config/pyon.yml
+# res/config/pyon.local.yml (if provided)
+# config YML file provided using pycc -c option (if provided)
+# key=value arguments on pycc command line
 
 == Configuration Files
 
