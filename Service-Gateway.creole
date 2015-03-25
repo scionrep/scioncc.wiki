@@ -55,20 +55,55 @@ To execute the same request as shown above for the GET method.
 
 To specify ScionCC objects, a dictionary of fields and values needs to be passed in and the "type_" field must be included with the name of the object (Resource Type) being passed in.
 
+==== Additional Request Arguments
+
+The following arguments can be added to the query string or inside the JSON object within the request body:
+
+* timeout: Maximum time in seconds to wait for service operation to complete before returning an error
+
+==== Alternative Request Format
+
+As a convenience, the service gateway offers alternative forms of supplying parameters in the body:
+
+* URL encoded service operation arguments (no JSON, data or params, just for simple types)
+* JSON in data with direct service operation arguments (no params key)
+
+A GET style service request can have the form:
+
+{{{
+http://hostname:port/service/request/{service_name}/{operation}/{first_argument}
+}}}
+
+Which automatically fills in the first service operation argument without the need to encode arguments in query string or request body (simple type only).
+
+=== ScionCC REST Request
+
+Resource type collections can be manipulated REST style, as long as the underlying service operations exist and support this style. The request URL is:
+
+{{{
+http://hostname:port/service/rest/{service_name}/{resource_type}
+http://hostname:port/service/rest/{service_name}/{resource_type}/{resource_id}
+}}}
+
+* GET of the URL without identifier returns the collection
+* GET of the URL with identifier returns a specific resource object
+* POST of the URL without identifier creates a new resource object and returns the ID
+* PUT of the URL with identifier updates a resource
+* DELETE of the URL with identifier deletes a resource
+
+
 == Http Operation Response
 
-The Service Gateway has a standard format for responding to a request.
+The Service Gateway has a standard format for responding to a request, encoded in JSON. The HTTP response header status code matches the status provided by the service call.
 
 === Successful Gateway Response
 
-All responses will have a standard JSON response format and will include a request specific response as well as follows:
+All responses will have a standard JSON response format and will include a request specific result as follows:
 
 {{{
 {
     "status": 200,
-    "result" : {
-       ... service result here (e.g. simple type, list, dict) ...
-    }
+    "result": ... service result here (e.g. simple type, list, dict) ...
 }
 }}}
 
@@ -82,7 +117,8 @@ All error responses have a standard JSON response format as follows:
    "error": {
        "exception": "The name of the exception",
        "message": "The error message accompanying the exception",
-       "exception_id": "An identifier for the specific exception"
+       "exception_id": "An identifier for the specific exception",
+       "trace": "Optional exception stack trace"
     }
 }
 }}}
@@ -92,12 +128,12 @@ All error responses have a standard JSON response format as follows:
 === User Session
 
 * Uses UI Server authentication session to retrieve actor_id and session expiry
-* Configurable to permit anonymous access or to use authentication only
+* Configurable to permit anonymous access or to permit authenticated requests only
 * Allows access to a whitelisted set of services without authentication (i.e. anonymous whitelist)
 
 === Authorization Tokens
 
-* Authorization header with an OAuth2 bearer token
+* Authorization request header with an OAuth2 bearer token
 * api_key query parameter with actor_id (development mode only)
 
 === Service Access
@@ -108,13 +144,13 @@ All error responses have a standard JSON response format as follows:
 
 === Whitelist
 
-The Service Gateway can also be configured to operate within a chain of trust  by only accepting requests from a specified list of trusted IP addresses. Trusted IP addresses can be added to the  pyon.yml Service Gateway configuration block.
+The Service Gateway can also be configured to operate within a chain of trust by only accepting requests from a configured list of trusted IP addresses.
 
 == Spec Generation
 
 === Swagger
 
-If enabled in the configuration, the service gateway generates Swagger ([[http://swagger.io/]] V2 compatible specification in JSON using the following URLs:
+If enabled in the configuration, the service gateway generates Swagger ([[http://swagger.io/]]) V2 compatible specification in JSON using the following URLs:
 
 {{{
 http://hostname:port/service/spec/swagger.json
