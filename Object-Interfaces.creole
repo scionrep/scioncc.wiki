@@ -18,6 +18,24 @@ Event:
 
 This defines a single object type (Event), provides a description comment, defines object fields, types and default values. Default values and types are conflated, e.g. "foo" is type string. Objects can have description comments and decorators
 
+== Type Inheritance
+
+New object types can inherit from base types using the following syntax:
+
+{{{
+# Event indicating that a resource changed its life cycle or was created.
+ResourceLifecycleEvent: !Extends_Event
+  lcstate: ""
+  lcstate_before: ""
+  availability: ""
+  availability_before: ""
+  transition_event: ""
+}}}
+
+This defines a strict tree of types. Subtypes inherit all fields (attributes) of all their base types and are only allowed to add new fields and must not change the definition of fields of their base types.
+
+The interface parser is one pass and therefore depends on the order in which the yml files are processed. Except for a select set of system files, directories are processed in alphabetical order and within the files. If objects use other types with the same file, three dashes (---) need to be added between the two types.
+
 == Resources
 
 == Associations
