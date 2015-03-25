@@ -55,6 +55,12 @@ To execute the same request as shown above for the GET method.
 
 To specify ScionCC objects, a dictionary of fields and values needs to be passed in and the "type_" field must be included with the name of the object (Resource Type) being passed in.
 
+Example using curl tool:
+
+{{{
+curl -d 'data={"params": {"restype": "Org", "id_only": true}}' http://hostname:4000/service/request/resource_registry/find_resources
+}}}
+
 ==== Additional Request Arguments
 
 The following arguments can be added to the query string or inside the JSON object within the request body:
