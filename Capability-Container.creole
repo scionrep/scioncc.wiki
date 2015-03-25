@@ -1,6 +1,19 @@
 The capability container is a UNIX process that provides a secure run-time environment for ScionCC processes, such as service processes. The container provides configuration, logging, messaging and other infrastructure services for processes to run.
 
-See also: [[https://github.com/scionrep/scioncc/blob/master/README]]
+**See also**: 
+* [[https://github.com/scionrep/scioncc/blob/master/README]]
+* [[https://github.com/scionrep/scioncc/blob/master/INSTALL]]
+
+== Basic Dependencies
+
+To start the container, the following dependencies need to be running, see README:
+
+* PostgreSQL 9.3 or greater, with PostGIS extension, plpythonu extension
+* RabbitMQ 2.x or greater
+
+A configuration file (e.g. res/config/pyon.local.yml) needs to be provided with hostnames and passwords of these dependencies and other configuration overrides.
+
+Also, the container required library environment needs to be built, following the steps described in INSTALL for the virtualenv, buildout and operating system dependencies.
 
 == Container Start
 
