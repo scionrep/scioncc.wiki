@@ -1,1 +1,126 @@
-Describes the service gateway
+The service gateway securely exposes ScionCC application and infrastructure services via an HTTP/HTTPS Web Server to the Internet. It is highly configurable and is usually exposed as part of the application's UI server.
+
+Specific characteristics include:
+* Provides URL routes at a given prefix, by default /service
+* Provides one route per service operation and supports GET and POST methods
+* Supports a REST style interface for resource type collections (with GET, POST, PUT, DELETE)
+* Translates HTTP requests for service operations with arguments (query string or JSON content) to secure ScionCC service request messages and waits for response messages. Returns result or error to HTTP response in JSON
+* Uses UI Server authentication session and supports authorization tokens
+* Configurable via config files (pyon.yml and overrides)
+* Supports spec generation using Swagger V2
+
+== Service Gateway Requests
+
+=== ScionCC Service Request
+
+Handling generic service operation calls with arguments passed as query string parameters or within a JSON structure. Any accessible service can be called using this HTTP interface.
+
+Refer to the actual service documentation for the description of the operation and expected return values.
+
+The URL format for the request is:
+
+{{{
+http://hostname:port/service/request/{service_name}/{operation}
+}}}
+
+such as:
+
+{{{
+http://hostname:4000/service/request/resource_registry/find_resources
+}}}
+
+==== GET method
+
+A query string can be added to the request URL with service operation arguments, as long as the data types of these arguments are simple types. For example:
+
+{{{
+http://hostname:4000/service/request/resource_registry/find_resources?restype=Org&id_only=true
+}}}
+
+Note that when using the curl tool to run these requests from the command line, the & character needs to be escaped on the command line with double ampersand (&&):
+
+{{{
+curl http://hostname:4000/service/request/resource_registry/find_resources?restype=Org&&id_only=true
+}}}
+
+==== POST method
+
+Service operation arguments are within the request body as a URL encoded parameter data with JSON content. The JSON content contains a special key params that contains the actual call arguments, like this:
+
+{{{
+'data={"params": {"restype": "Org", "id_only": true}}'
+}}}
+
+To execute the same request as shown above for the GET method.
+
+To specify ScionCC objects, a dictionary of fields and values needs to be passed in and the "type_" field must be included with the name of the object (Resource Type) being passed in.
+
+== Http Operation Response
+
+The Service Gateway has a standard format for responding to a request.
+
+=== Successful Gateway Response
+
+All responses will have a standard JSON response format and will include a request specific response as well as follows:
+
+{{{
+{
+    "status": 200,
+    "result" : {
+       ... service result here (e.g. simple type, list, dict) ...
+    }
+}
+}}}
+
+=== Gateway Error Response
+
+All error responses have a standard JSON response format as follows:
+
+{{{
+{
+   "status": 400,
+   "error": {
+       "exception": "The name of the exception",
+       "message": "The error message accompanying the exception",
+       "exception_id": "An identifier for the specific exception"
+    }
+}
+}}}
+
+== Security
+
+=== User Session
+
+* Uses UI Server authentication session to retrieve actor_id and session expiry
+* Configurable to permit anonymous access or to use authentication only
+* Allows access to a whitelisted set of services without authentication (i.e. anonymous whitelist)
+
+=== Authorization Tokens
+
+* Authorization header with an OAuth2 bearer token
+* api_key query parameter with actor_id (development mode only)
+
+=== Service Access
+
+* Supports whitelist of services to be accessible
+* Supports blacklist of services not to be accessible
+* Supports list of services to be accessible without authentication
+
+=== Whitelist
+
+The Service Gateway can also be configured to operate within a chain of trust  by only accepting requests from a specified list of trusted IP addresses. Trusted IP addresses can be added to the  pyon.yml Service Gateway configuration block.
+
+== Spec Generation
+
+=== Swagger
+
+If enabled in the configuration, the service gateway generates Swagger ([[http://swagger.io/]] V2 compatible specification in JSON using the following URLs:
+
+{{{
+http://hostname:port/service/spec/swagger.json
+http://hostname:port/service/spec/{service_name}/swagger.json
+}}}
+
+Use a Swagger UI ([[https://github.com/swagger-api/swagger-ui]]) to access this specification
+
+If development mode is enabled, append an api_key query argument with a valid actor_id to execute services for a specific user from the Swagger UI
