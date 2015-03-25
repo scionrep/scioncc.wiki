@@ -1,0 +1,34 @@
+The capability container is a UNIX process that provides a secure run-time environment for ScionCC processes, such as service processes. The container provides configuration, logging, messaging and other infrastructure services for processes to run.
+
+See also: [[https://github.com/scionrep/scioncc/blob/master/README]]
+
+== Container Start
+
+The following command starts a container and deploys a list of processes as configured in the provided deploy file. A deploy file is a file listing processes to start and the order in which to start them.
+
+{{{
+bin/pycc -r res/deploy/basic.yml
+}}}
+
+Use the following command for help with additional options:
+
+{{{
+bin/pycc --help
+}}}
+
+== Container Shell
+
+By default, the capability container drops into an interactive shell after starting all requested processes. This interactive shell provides access to an IPython environment and can be used for debugging and interactive development. It provides access to all internal data structures.
+
+In production deployments the container shell should be disabled and the container process run in the background, using the -n option. For debugging purposes, it is possible to use the bin/manhole program to connect to the container process and provide an interactive shell. Exit with Ctrl-D.
+
+{{{
+bin/manhole
+bin/manhole manhold-pid.json
+}}}
+
+== Container Configuration
+
+The system config file is loaded from res/config/pyon.yml. The default override file is applied from res/config/pyon.local.yml. Additional overrides can be applied using the pycc command line using the -c option or by providing key=value arguments directly on the command line.
+
+See also [[Configuration]]
