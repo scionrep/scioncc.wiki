@@ -16,6 +16,8 @@ The type definition of a resource object is specified in a YAML interface langua
 Resources have a visibility (i.e. which users can see which resources), lifecycle state (i.e. is the resource in draft, ready or production state) and authorization (i.e. which users can read and modify the resource).
 Associations are relationships between 2 resources with a defined predicate, e.g. User "has a" Device, or Device "is of type" DeviceModel. Associations belong to neither of the source and target resources and can be defined independently. Associations follow a defined schema and can be queried very flexibly similar to a graph database or an ontology/RDF store.
 
+See also: [[Resource Registry]]
+
 == Services
 
 Services present scalable functionality accessible via secure network endpoints. Each service has a defined interface and provides a number of service operations with defined input arguments and outputs. The underlying messaging system provides for reliable, scalable, secure service execution and delivery of service responses. Service interfaces are defined in a YAML interface language.
@@ -32,7 +34,7 @@ Organizations are groups of member users providing access to resources shared wi
 
 Organizations also maintain a list of commitments that users have towards individual resources, e.g. the permission to control a specific resource. Organization moderators can grant these commitments on behalf of the organization.
 
-See also: [[Service Gateway]]
+See also: [[Service Gateway]], [[Service Interfaces]]
 
 == Persistence
 
