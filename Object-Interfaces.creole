@@ -1,0 +1,7 @@
+Object interfaces are defined in YAML files (*.yml) within the defs/objects/data directory, linked as obj/data. Object interface define the core object structures used within the system and in particular the special class of persisted objects called resources.
+
+== Objects
+
+== Resources
+
+== Associations
