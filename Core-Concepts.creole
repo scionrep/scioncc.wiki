@@ -5,6 +5,8 @@ The container provides basic capabilities, such as access to the resource regist
 
 SciON process business logic is written in Python 2.7 with gevent concurrency.
 
+See also: [[Capability Container]]
+
 == Resources
 
 Resources are typed data objects with an identity and associated data attributes. Resources represent real-world assets (equipment, devices), data and platform entities (users, organizations). The Resource Registry is the basic capability and service that provides resource management and query.
@@ -29,6 +31,8 @@ Organization Model
 Organizations are groups of member users providing access to resources shared within the organization. Users can be member of multiple organizations and resources can be shared in multiple organizations. Organizations provide roles (some basic roles and additional roles) that determine the authorization level of member users. Users acquire a role within an organization. Resource visibility and access is scoped to user membership in organizations.
 
 Organizations also maintain a list of commitments that users have towards individual resources, e.g. the permission to control a specific resource. Organization moderators can grant these commitments on behalf of the organization.
+
+See also: [[Service Gateway]]
 
 == Persistence
 
