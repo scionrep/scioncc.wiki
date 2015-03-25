@@ -84,19 +84,26 @@ Which automatically fills in the first service operation argument without the ne
 
 === ScionCC REST Request
 
-Resource type collections can be manipulated REST style, as long as the underlying service operations exist and support this style. The request URL is:
+Resource type collections can be manipulated REST style, as long as the underlying service operations exist and support this style. The request URL for returning the collection and creating a new resource is:
 
 {{{
 http://hostname:port/service/rest/{service_name}/{resource_type}
+}}}
+
+* GET of the URL returns the collection
+* POST of the URL creates a new resource object and returns the ID
+
+Once a resource with an identifier exists, the following URL can be used:
+
+{{{
 http://hostname:port/service/rest/{service_name}/{resource_type}/{resource_id}
 }}}
 
-* GET of the URL without identifier returns the collection
-* GET of the URL with identifier returns a specific resource object
-* POST of the URL without identifier creates a new resource object and returns the ID
-* PUT of the URL with identifier updates a resource
-* DELETE of the URL with identifier deletes a resource
+* GET of the URL returns a specific resource object
+* PUT of the URL updates a resource
+* DELETE of the URL deletes a resource
 
+Prerequisite for this call style is that the service with given service_name supports 4 operations (create_resource_type, read_resource_type, update_resource_type and delete_resource_type). Service operation names use snake_case for the resource type, vs CamelCase in the request URL and database: ActorIdentity vs actor_identity.
 
 == Http Operation Response
 
