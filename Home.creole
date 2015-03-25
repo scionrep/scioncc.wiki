@@ -19,6 +19,9 @@ open source under BSD license.
 * [[Service Gateway]]
 * [[Capability Container]]
 * [[Configuration]]
+* [[Service Interfaces]]
+* [[Object Interfaces]]
+* [[Resource Registry]]
 * [[Deployment]]
 * [[Extension]]
 
