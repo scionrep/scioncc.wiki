@@ -1,0 +1,22 @@
+System configuration is stored in files in YAML format. This is an easy to read format based on indentation to show containment in key-value pair structures and lists.
+
+== Configuration Load Order
+
+1. res/config/pyon.yml
+2. res/config/pyon.local.yml (if provided)
+3. config YML file provided using pycc -c option (if provided)
+4. key=value arguments on pycc command line
+
+== Accessing Configuration
+
+The container wide configuration can be accessed as follows:
+
+{{{
+from pyon.public import CFG
+value = CFG.get_safe("my.key.to.config", "default")
+}}}
+
+Every started container process may have configuration overrides and therefore must access configuration as follows:
+
+{{{
+value = self.CFG.get_safe("my.key.to.config", "default")}}}
