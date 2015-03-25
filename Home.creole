@@ -18,7 +18,7 @@ open source under BSD license.
 * [[Core Services]]
 * [[Service Gateway]]
 * [[Capability Container]]
-* [[Usage]]
+* [[Configuration]]
 * [[Deployment]]
 * [[Extension]]
 
