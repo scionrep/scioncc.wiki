@@ -1,0 +1,18 @@
+The resource registry is an infrastructure service provided by ScionCC and capability containers to manage persistent objects. It realizes capabilities from Object-Relational-Mappers (ORM) and graph databases.
+
+== CRUD Operations
+
+* create
+* update
+* read
+* delete
+
+== Query Operations
+
+* find_resources
+* find_subjects
+* find_objects
+
+== Lifecycle Operations
+
+* execute_lifecycle_transition
