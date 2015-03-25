@@ -34,8 +34,16 @@ ResourceLifecycleEvent: !Extends_Event
 
 This defines a strict tree of types. Subtypes inherit all fields (attributes) of all their base types and are only allowed to add new fields and must not change the definition of fields of their base types.
 
-The interface parser is one pass and therefore depends on the order in which the yml files are processed. Except for a select set of system files, directories are processed in alphabetical order and within the files. If objects use other types with the same file, three dashes (---) need to be added between the two types.
+The interface parser is one pass and therefore depends on the order in which the yml files are processed. Except for a select set of system files, directories are processed in alphabetical order and within the files. If objects use other types with the same file, a line with only three dashes (---) need to be added between the two types.
 
 == Resources
 
+Resources are objects that inherit from the Resource object. These objects are managed by the [[Resource Registry]] and in particular are persisted within the system's database. Every resource has a unique identifier and can be referenced and updated thereby. Resources have attributes.
+
+Resources have a lifecycle state (lcstate attribute), availability state and visibility.
+
 == Associations
+
+Associations are separate objects with their own identity that reference a subject resource and an object resource by ID and have a predicate, e.g. hasOwner. Because associations are separate objects, they belong to neither subject nor object, they can be added and removed without modifying the referenced resource objects.
+
+The system [[Resource Registry]] enables flexible query of resources through their associations, similar to a graph database (e.g. neo4j) or an RDF triple store.
