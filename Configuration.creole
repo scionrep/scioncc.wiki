@@ -1,4 +1,4 @@
-# System configuration is stored in files in YAML format. This is an easy to read format based on indentation to show containment in key-value pair structures and lists.
+System configuration is stored in files in YAML format. This is an easy to read format based on indentation to show containment in key-value pair structures and lists. Configuration is later accessible within the container.
 
 == Configuration Load Order
  
