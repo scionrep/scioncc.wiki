@@ -1,6 +1,22 @@
 Object interfaces are defined in YAML files (*.yml) within the defs/objects/data directory, linked as obj/data. Object interface define the core object structures used within the system and in particular the special class of persisted objects called resources.
 
-== Objects
+== Object Specification
+
+An example object is:
+
+{{{
+# Base type for all events in the system
+Event:
+  origin: ""        # the origin of the event (content specific to subtype). Mostly a resource id
+  origin_type: ""   # the type of origin (e.g. resource type, etc) or empty
+  description: ""   # readable description of the event (not required)
+  ts_created: ""    # timestamp of event created in millis in UNIX epoch
+  base_types: []    # List of event super types
+  sub_type: ""      # A specialization of the event_type expressed by this object type (or empty)
+  actor_id: ""      # The actor ID requesting the action causing the event
+}}}
+
+This defines a single object type (Event), provides a description comment, defines object fields, types and default values. Default values and types are conflated, e.g. "foo" is type string. Objects can have description comments and decorators
 
 == Resources
 
