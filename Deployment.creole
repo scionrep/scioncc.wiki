@@ -1,0 +1,19 @@
+== Basic Principles
+
+A system of many interacting capability containers is identified by a "sysname" and the use of the same backend dependencies (RabbitMQ, PostgreSQL). Such a system can consist of an arbitrary number of containers that can share the work evenly or in a laid out architecture. Containers can join and leave the system.
+
+Bootstrapping is the process of first time initializing system state, performed by a single container. Restart is bringing a previously stopped system back to operational state, by reinstating required processes and by cleaning artifacts of the prior system run.
+
+A deploy file determines the processes loaded by a single container on startup. Additional processes can be spawned and terminated during system operations by commanding a container's agent
+
+== Single Container Deployment
+
+Create a single deploy file with bootstrap actions and processes to load. Keep the container running through supervisord or system daemonization.
+
+== Manual Multi Container Deployment
+
+TBD
+
+== Managed Multi Container Deployment
+
+TBD
