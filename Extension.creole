@@ -1,0 +1,8 @@
+== Basic Steps
+
+* Fork the seed GitHub repository. This repository comes with directory structure, buildout files, setup.py, ant file, interface definitions, config files
+* Copy the definitions
+* Modify res/config/pyon.yml as needed
+* Fill out details in setup.py
+* Define services and processes within src/yourpackage/
+* Create a deploy file in res/deploy/
