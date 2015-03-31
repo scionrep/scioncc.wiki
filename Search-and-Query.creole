@@ -1,6 +1,6 @@
 == Datastore Query
 
-Object datastore query is provided by the container and by some services. These forms of query allow to flexibly search for resource, association and event objects. The query expression is a query dict in the format specified below. It can be constructed in the container as described below.
+Datastore object query is provided by the container and externalized by some services. These forms of query allow to flexibly search for resource, association and event objects. The query expression is a query dict in the format specified below. It can be constructed in the container through Python generator classes ResourceQuery, AssociationQuery and EventQuery.
 
 === Resource Query
 
@@ -12,7 +12,7 @@ rr = self.container.resource_registry   # Or another way to get the RR instance
 # Returns all resources of type TestInstrument or TestDevice
 rq = ResourceQuery()
 rq.set_filter(rq.filter_type([RT.TestInstrument, RT.TestDevice]))
-res_objs, _ = rr.find_resources_ext(query=rq.get_query(), id_only=False)
+res_objs = rr.find_resources_ext(query=rq.get_query(), id_only=False)
 
 # Returns all resources of type TestInstrument that are object in an association 
 # to resources with predicate hasTestDataset and where the subject resource 
@@ -23,10 +23,10 @@ target_filter = rq.and_(rq.eq(rq.RA_NAME, "DP1"),
 rq.set_filter(rq.filter_type(RT.TestInstrument),
               rq.filter_associated_with_subject(predicate=PRED.hasTestDataset,
                                                 target_filter=target_filter))
-res_objs =rr.find_resources_ext(query=rq.get_query(), id_only=False)
+res_objs = rr.find_resources_ext(query=rq.get_query(), id_only=False)
 }}}
 
-Several filter expressions can be provided as a list of arguments to set_filter. These will be combined with AND.
+Several filter expressions can be provided as a list of arguments to set_filter. These will be combined with AND. More complex queries can be constructed using lower level expression helpers, such as and_, or_, not_ etc. 
 Many different types of filters exist:
 
 |= Filter operation |= Arguments |= Description |
@@ -43,7 +43,7 @@ Many different types of filters exist:
 | filter_object_descendants| parent=None, object_type=None, predicate=None, max_depth=0 | Selects resources that are descendants of an object resource with given predicate, depth and other restrictions |
 | filter_subject_descendants|  parent=None, subject_type=None, predicate=None, max_depth=0| Selects resources that are descendants of a subject resource with given predicate, depth and other restrictions|
 
-Compare operators can be one of these:
+Compare operators where available can be one of these:
 
 |= Operator |= Description |
 |    TXT_EQUALS| object value equals given search value |
@@ -60,7 +60,7 @@ Compare operators can be one of these:
 The association query is executed by the resource registry and follows this form:
 
 {{{
-from pyon.public import AssociationQuery
+from pyon.public import AssociationQuery, PRED
 rr = self.container.resource_registry   # Or another way to get the RR instance
 aq = AssociationQuery()
 aq.set_filter(aq.filter_subject([resource_id1, resource_id2]),
