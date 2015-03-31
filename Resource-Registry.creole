@@ -13,6 +13,8 @@ The resource registry is an infrastructure service provided by ScionCC and capab
 * find_subjects
 * find_objects
 
+For advanced queries, see [[Search and Query]]
+
 == Lifecycle Operations
 
 * execute_lifecycle_transition
