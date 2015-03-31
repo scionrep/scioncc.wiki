@@ -7,11 +7,23 @@ Object datastore query is provided by the container and by some services. These 
 The resource query is executed by the resource registry and follows this form:
 
 {{{
-from pyon.public import ResourceQuery
+from pyon.public import ResourceQuery, RT
 rr = self.container.resource_registry   # Or another way to get the RR instance
+# Returns all resources of type TestInstrument or TestDevice
 rq = ResourceQuery()
 rq.set_filter(rq.filter_type([RT.TestInstrument, RT.TestDevice]))
-res_objs, _ = rm_client.find_resources_ext(query=rq.get_query(), id_only=False)
+res_objs, _ = rr.find_resources_ext(query=rq.get_query(), id_only=False)
+
+# Returns all resources of type TestInstrument that are object in an association 
+# to resources with predicate hasTestDataset and where the subject resource 
+# has a name equals DP1 and type of TestDataset.
+rq = ResourceQuery()
+target_filter = rq.and_(rq.eq(rq.RA_NAME, "DP1"),
+                        rq.eq(rq.ATT_TYPE, RT.TestDataset))
+rq.set_filter(rq.filter_type(RT.TestInstrument),
+              rq.filter_associated_with_subject(predicate=PRED.hasTestDataset,
+                                                target_filter=target_filter))
+res_objs =rr.find_resources_ext(query=rq.get_query(), id_only=False)
 }}}
 
 Several filter expressions can be provided as a list of arguments to set_filter. These will be combined with AND.
@@ -21,8 +33,8 @@ Many different types of filters exist:
 | filter_type | type_expr (str or list) | Selects resources with one or multiple resource types |
 | filter_lcstate| value | Selects resources with lcstate is value |
 | filter_availability| value| Selects resources with availability is value |
-| filter_name |name_expr (str or list), cmpop (optional)| Selects where resource name using the given compare operation () |
-| filter_attribute | attr_name, expr, cmpop (optional)| Selects resources with an attribute set to given value |
+| filter_name |name_expr (str or list), cmpop (optional)| Selects where resource name. Uses the given value compare operation. |
+| filter_attribute | attr_name, expr, cmpop (optional)| Selects resources with an attribute set to given value. Uses the given value compare operation. |
 | filter_owner| owner_actor)| Selects resources with a specific owner |
 | filter_by_association |target=None, target_type=None, predicate=None, direction=None, target_filter=None| Selects resources that are associated to other resources with given restriction. See more specialized search expressions below|
 | filter_associated_with_subject |object=None, object_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given subject and other restrictions|
@@ -30,6 +42,18 @@ Many different types of filters exist:
 | filter_associated_with| target=None, target_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given subject or object and other restrictions|
 | filter_object_descendants| parent=None, object_type=None, predicate=None, max_depth=0 | Selects resources that are descendants of an object resource with given predicate, depth and other restrictions |
 | filter_subject_descendants|  parent=None, subject_type=None, predicate=None, max_depth=0| Selects resources that are descendants of a subject resource with given predicate, depth and other restrictions|
+
+Compare operators can be one of these:
+
+|= Operator |= Description |
+|    TXT_EQUALS| object value equals given search value |
+|    TXT_IEQUALS| object value equals given search value, case insensitive |
+|    TXT_CONTAINS| object value contains given search value|
+|    TXT_ICONTAINS| object value contains given search value, case insensitive |
+|    TXT_MATCH| object value matches given search value using Postgres matching expression |
+|    TXT_IMATCH| object value matches given search value using Postgres matching expression, case insensitive|
+|    TXT_REGEX| object value matches given search value using Postgres regular expression|
+|    TXT_IREGEX| object value matches given search value using Postgres regular expression, case insensitive|
 
 === Association Query
 
@@ -72,11 +96,13 @@ This returns all events of the given event type (limited in number by the defaul
 Many different types of filters exist:
 
 |= Filter operation |= Arguments |= Description |
-|filter_type|type_expr, cmpop=None| Selects events where event type is one or multiple values |
-|filter_origin| origin_expr, cmpop=None|Selects events where event origin is one or multiple values |
-|filter_origin_type| origin_expr, cmpop=None|Selects events where event origin type is one or multiple values |
-|filter_sub_type| type_expr, cmpop=None| Selects events where event sub type is one or multiple values |
-|filter_ts_created|, from_expr=None, to_expr=None| Selects events between from and to timestamps |
+|filter_type|type_expr, cmpop=None| Selects events where event type is one or multiple values. Uses the given value compare operation. |
+|filter_origin| origin_expr, cmpop=None|Selects events where event origin is one or multiple values. Uses the given value compare operation. |
+|filter_origin_type| origin_expr, cmpop=None|Selects events where event origin type is one or multiple values. Uses the given value compare operation. |
+|filter_sub_type| type_expr, cmpop=None| Selects events where event sub type is one or multiple values. Uses the given value compare operation. |
+|filter_ts_created|, from_expr=None, to_expr=None| Selects events between from and to timestamps. Uses the given value compare operation. |
+
+See above for value compare operations.
 
 === Service Operations
 
