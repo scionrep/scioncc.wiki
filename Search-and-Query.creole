@@ -1,3 +1,90 @@
+== Datastore Query
+
+Object datastore query is provided by the container and by some services. These forms of query allow to flexibly search for resource, association and event objects. The query expression is a query dict in the format specified below. It can be constructed in the container as described below.
+
+=== Resource Query
+
+The resource query is executed by the resource registry and follows this form:
+
+{{{
+from pyon.public import ResourceQuery
+rr = self.container.resource_registry   # Or another way to get the RR instance
+rq = ResourceQuery()
+rq.set_filter(rq.filter_type([RT.TestInstrument, RT.TestDevice]))
+res_objs, _ = rm_client.find_resources_ext(query=rq.get_query(), id_only=False)
+}}}
+
+Several filter expressions can be provided as a list of arguments to set_filter. These will be combined with AND.
+Many different types of filters exist:
+
+|= Filter operation |= Arguments |= Description |
+| filter_type | type_expr (str or list) | Selects resources with one or multiple resource types |
+| filter_lcstate| value | Selects resources with lcstate is value |
+| filter_availability| value| Selects resources with availability is value |
+| filter_name |name_expr (str or list), cmpop (optional)| Selects where resource name using the given compare operation () |
+| filter_attribute | attr_name, expr, cmpop (optional)| Selects resources with an attribute set to given value |
+| filter_owner| owner_actor)| Selects resources with a specific owner |
+| filter_by_association |target=None, target_type=None, predicate=None, direction=None, target_filter=None| Selects resources that are associated to other resources with given restriction. See more specialized search expressions below|
+| filter_associated_with_subject |object=None, object_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given subject and other restrictions|
+| filter_associated_with_object |subject=None, subject_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given object and other restrictions|
+| filter_associated_with| target=None, target_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given subject or object and other restrictions|
+| filter_object_descendants| parent=None, object_type=None, predicate=None, max_depth=0 | Selects resources that are descendants of an object resource with given predicate, depth and other restrictions |
+| filter_subject_descendants|  parent=None, subject_type=None, predicate=None, max_depth=0| Selects resources that are descendants of a subject resource with given predicate, depth and other restrictions|
+
+=== Association Query
+
+The association query is executed by the resource registry and follows this form:
+
+{{{
+from pyon.public import AssociationQuery
+rr = self.container.resource_registry   # Or another way to get the RR instance
+aq = AssociationQuery()
+aq.set_filter(aq.filter_subject([resource_id1, resource_id2]),
+              aq.filter_predicate(PRED.hasTestDataset))
+assoc_objs = self.rr.find_associations(query=aq.get_query(), id_only=False)
+}}}
+
+The above example searches for all objects that are associated with predicate hasTestDataset to one of 2 resources with given ID.
+
+Many different types of filters exist:
+
+|= Filter operation |= Arguments |= Description |
+|filter_subject| expr (str or list) | Selects associations where the subject ID is one or multiple resources |
+|filter_subject_type| expr (str or list)| Selects associations where the subject type is one or multiple types|
+|filter_object| expr (str or list)| Selects associations where the object ID is one or multiple resources|
+|filter_object_type| expr (str or list)|Selects associations where the object type is one or multiple types|
+|filter_predicate| expr (str or list)| Selects associations where the predicate is one or multiple values|
+|filter_object_descendants| parent=None, object_type=None, predicate=None, max_depth=0| Selects associations for descendants from object resources with given restrictions |
+| filter_subject_descendants| parent=None, subject_type=None, predicate=None, max_depth=0| Selects associations for descendants from subject resources with given restrictions|
+
+=== Events Query
+
+{{{
+from pyon.public import EventQuery
+evt_repo = self.container.event_repository   # Or another way to get the Event repository instance
+eq = EventQuery()
+eq.set_filter(eq.filter_type(OT.ResourceEvent))
+ev_objs = evt_repo.find_events_query(query=eq.get_query(), id_only=False)
+}}}
+
+This returns all events of the given event type (limited in number by the default search limit).
+
+Many different types of filters exist:
+
+|= Filter operation |= Arguments |= Description |
+|filter_type|type_expr, cmpop=None| Selects events where event type is one or multiple values |
+|filter_origin| origin_expr, cmpop=None|Selects events where event origin is one or multiple values |
+|filter_origin_type| origin_expr, cmpop=None|Selects events where event origin type is one or multiple values |
+|filter_sub_type| type_expr, cmpop=None| Selects events where event sub type is one or multiple values |
+|filter_ts_created|, from_expr=None, to_expr=None| Selects events between from and to timestamps |
+
+=== Service Operations
+
+|= Service name |= Service Operation |= Description |
+| resource_registry | find_resources_ext | Argument query contains datastore query expression |
+| resource_registry | find_associations | Argument query contains datastore query expression |
+| resource_management | query | |
+
 == Datastore Query Format
 
 The Datastore Query Format is a flexible, comprehensive structured format supporting complex, nested queries.
@@ -211,4 +298,3 @@ The following basic parameters are available:
 
 === Resource Collections
 A resource collection is a statically managed list of resources. The content of the list does not change (in contrast to a saved search). The actual resource metadata attributes may change.
-
