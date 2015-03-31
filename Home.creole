@@ -22,6 +22,7 @@ open source under BSD license.
 * [[Service Interfaces]]
 * [[Object Interfaces]]
 * [[Resource Registry]]
+* [[Search and Query]] of resources, associations, events
 * [[Deployment]]
 * [[Extension]]
 
