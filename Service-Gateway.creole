@@ -4,7 +4,7 @@ Specific characteristics include:
 * Provides URL routes at a given prefix, by default /service
 * Provides one route per service operation and supports GET and POST methods
 * Supports a REST style interface for resource type collections (with GET, POST, PUT, DELETE)
-* Translates HTTP requests for service operations with arguments (query string or JSON content) to secure ScionCC service request messages and waits for response messages. Returns result or error to HTTP response in JSON
+* Translates HTTP requests for service operations with arguments (query string or JSON content) to secure ScionCC service request messages and waits for response messages. Returns result or error to HTTP response in JSON or in raw binary form
 * Uses UI Server authentication session and supports authorization tokens
 * Configurable via config files (pyon.yml and overrides)
 * Supports spec generation using Swagger V2
@@ -105,7 +105,7 @@ http://hostname:port/service/rest/{service_name}/{resource_type}/{resource_id}
 
 Prerequisite for this call style is that the service with given service_name supports 4 operations (create_resource_type, read_resource_type, update_resource_type and delete_resource_type). Service operation names use snake_case for the resource type, vs CamelCase in the request URL and database: ActorIdentity vs actor_identity.
 
-== Http Operation Response
+== HTTP Operation Response
 
 The Service Gateway has a standard format for responding to a request, encoded in JSON. The HTTP response header status code matches the status provided by the service call. Raw content-type responses are supported as well as needed.
 
@@ -150,8 +150,9 @@ All error responses have a standard JSON response format as follows:
 
 === Authorization Tokens
 
-* Authorization request header with an OAuth2 bearer token
-* api_key query parameter with actor_id (development mode only)
+* Use OAuth2 password grant type to obtain an access token
+* Authorization request header with an OAuth2 bearer access token
+* api_key query parameter with actor_id (development mode only), e.g. for Swagger UI calls
 
 === Service Access
 
@@ -176,4 +177,4 @@ http://hostname:port/service/spec/{service_name}/swagger.json
 
 Use a Swagger UI ([[https://github.com/swagger-api/swagger-ui]]) to access this specification
 
-If development mode is enabled, append an api_key query argument with a valid actor_id to execute services for a specific user from the Swagger UI
+If development mode is enabled, set the api_key in the Swagger UI to a valid actor_id in order to execute services for a specific user. On the service all, api_key is a query string argument.
