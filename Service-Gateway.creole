@@ -107,7 +107,7 @@ Prerequisite for this call style is that the service with given service_name sup
 
 == Http Operation Response
 
-The Service Gateway has a standard format for responding to a request, encoded in JSON. The HTTP response header status code matches the status provided by the service call.
+The Service Gateway has a standard format for responding to a request, encoded in JSON. The HTTP response header status code matches the status provided by the service call. Raw content-type responses are supported as well as needed.
 
 === Successful Gateway Response
 
@@ -119,6 +119,10 @@ All responses will have a standard JSON response format and will include a reque
     "result": ... service result here (e.g. simple type, list, dict) ...
 }
 }}}
+
+=== Raw Gateway Response
+
+The gateway has the ability to return raw responses if requested by the service call. There service returns a MediaResponse object with a MIME content-type and arbitrary body and the service gateway returns this with the requested content-type. If an error occurs during service execution, the normal JSON gateway error response is returned.
 
 === Gateway Error Response
 
