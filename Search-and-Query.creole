@@ -21,8 +21,8 @@ rq = ResourceQuery()
 target_filter = rq.and_(rq.eq(rq.RA_NAME, "DP1"),
                         rq.eq(rq.ATT_TYPE, RT.TestDataset))
 rq.set_filter(rq.filter_type(RT.TestInstrument),
-              rq.filter_associated_with_subject(predicate=PRED.hasTestDataset,
-                                                target_filter=target_filter))
+              rq.filter_associated_from_object(predicate=PRED.hasTestDataset,
+                                               target_filter=target_filter))
 res_objs = rr.find_resources_ext(query=rq.get_query(), id_only=False)
 }}}
 
@@ -37,9 +37,9 @@ Many different types of filters exist:
 | filter_attribute | attr_name, expr, cmpop (optional)| Selects resources with an attribute set to given value. Uses the given value compare operation. |
 | filter_owner| owner_actor)| Selects resources with a specific owner |
 | filter_by_association |target=None, target_type=None, predicate=None, direction=None, target_filter=None| Selects resources that are associated to other resources with given restriction. See more specialized search expressions below|
-| filter_associated_with_subject |object=None, object_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given subject and other restrictions|
-| filter_associated_with_object |subject=None, subject_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given object and other restrictions|
-| filter_associated_with| target=None, target_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given subject or object and other restrictions|
+| filter_associated_from_object |object=None, object_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given subject and other restrictions|
+| filter_associated_from_subject |subject=None, subject_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given object and other restrictions|
+| filter_associated_from| target=None, target_type=None, predicate=None, target_filter=None| Selects resources that are associated with a given subject or object and other restrictions|
 | filter_object_descendants| parent=None, object_type=None, predicate=None, max_depth=0 | Selects resources that are descendants of an object resource with given predicate, depth and other restrictions |
 | filter_subject_descendants|  parent=None, subject_type=None, predicate=None, max_depth=0| Selects resources that are descendants of a subject resource with given predicate, depth and other restrictions|
 
