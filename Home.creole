@@ -1,8 +1,7 @@
 = SciON CC Home
 
-SciON provides an extensible Python application server, core frameworks and
-services for a variety of applications, including scientific observation,
-data streaming and signal processing.
+SciON provides an extensible Python application server with secure REST/Web API server, core frameworks and
+services. It can be used for a variety of applications, including scientific observation, data streaming, signal processing and as generic Web application API server.
 
 SciON provides a message-driven, service-oriented scalable application
 deployment platform that can be extended to meet custom needs.
@@ -16,7 +15,7 @@ open source under BSD license.
 
 * [[Core Concepts]]
 * [[Core Services]]
-* [[Service Gateway]]
+* [[Service Gateway]] describes the Web API server
 * [[Capability Container]]
 * [[Configuration]]
 * [[Service Interfaces]]
