@@ -24,6 +24,7 @@ open source under BSD license.
 * [[Search and Query]] of resources, associations, events
 * [[Deployment]]
 * [[Extension]]
+* [[Roadmap]]
 
 === References
 
