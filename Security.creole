@@ -1,0 +1,25 @@
+== Security Concepts
+
+The following terms are used within ScionCC security:
+
+|= Term |= Definition |
+| Actor | An acting identity with security permissions, including users and system elements |
+| Subject | The actor within a policy definition |
+| Principal | The identity definition behind an actor |
+| Action | The target within a policy definition |
+| Message| Carries the request and descriptive headers |
+| Message Headers| Defined key=value pairs associated with a message with security and routing relevant information |
+| Service | A set of operations available under a common name in the ScionCC network |
+| Operation| One specific function within a service |
+| Operation Verb| Classification of a set of service operations by type of action, e.g. READ, CREATE, UPDATE, DELETE and others |
+| PEP | Policy Enforcement Point, where policy is applied protecting a resource before an action|
+| PDP | Policy Decision Point, where a policy decision is made based on |
+| Policy attribute | Key value pairs available to the PDP in order to make a specific policy decision|
+
+== Policy Definition
+
+Policy definitions are made in XACML format.
+
+== Policy Enforcement
+
+Policy is enforced by the ScionCC container within an interceptor before a message is delivered to a process.
