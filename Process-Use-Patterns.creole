@@ -1,5 +1,18 @@
 === Creating another greenlet (thread)
 
+{{{
+def on_start():
+    self.thread_quit = Event()
+    self._process.thread_manager.spawn(self.thread_start, arg1, arg2)
+
+def on_quit():
+    self.thread_quit.set()
+
+def thread_start(arg1, arg2):
+    while not self.thread_quit.wait(timeout=1.0):
+        pass
+}}}
+
 === Event subscriber
 
 === Event publisher
