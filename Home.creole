@@ -25,6 +25,9 @@ open source under BSD license.
 * [[Deployment]]
 * [[Extension]]
 * [[Roadmap]]
+* Detailed Design
+** [[Messaging Design]]
+** [[Process Design]]
 
 === References
 
