@@ -1,3 +1,15 @@
+The following patterns are commonly used within an ION process. self refers to the process instance, e.g. within on_start() or similar.
+
+=== Accessing process config
+
+{{{
+    entry1 = self.CFG.get_safe("myproc.context.entry1")
+    entry2 = self.CFG.get_safe("myproc.context.entry2", "default")
+    entry3 = self.CFG.get_safe("myproc.context.entry3") is True
+}}}
+
+Any process specific config modifications are contained within self.CFG
+
 === Creating another greenlet (thread)
 
 {{{
@@ -13,7 +25,18 @@ def thread_start(arg1, arg2):
         pass
 }}}
 
+Using the process thread manager ensures that the container can clean up the greenlets if something abnornal happens.
+
 === Event subscriber
+
+{{{
+    self.event_sub = ProcessEventSubscriber(event_type=OT.ResourceEvent, process=self)
+    self.add_endpoint(self.event_sub)
+}}}
+
+A ProcessEventSubscriber executes event callbacks within the process control greenlet, which sequentializes process RPC (e.g. service calls) and events from all messaging listeners.
+
+A regular EventSubscriber executes callbacks in a concurrent greenlet.
 
 === Event publisher
 
