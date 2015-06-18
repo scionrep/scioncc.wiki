@@ -30,6 +30,7 @@ Using the process thread manager ensures that the container can clean up the gre
 === Event subscriber
 
 {{{
+def on_start():
     self.event_sub = ProcessEventSubscriber(event_type=OT.ResourceEvent, process=self)
     self.add_endpoint(self.event_sub)
 }}}
@@ -41,3 +42,12 @@ A regular EventSubscriber executes callbacks in a concurrent greenlet.
 === Event publisher
 
 === Stream subscriber
+
+{{{
+def on_start():
+    self.subscriber = StreamSubscriber(process=self, exchange_name=queue_name, callback=self.on_msg)
+    self.add_endpoint(self.subscriber)
+
+def on_msg(self, msg, stream_route, stream_id):
+    pass
+}}}
