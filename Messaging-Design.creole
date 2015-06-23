@@ -42,6 +42,14 @@ Multiple processes can share one event queue if a common queue name is provided.
 
 The endpoint delivers events to a callback. All callbacks are executing in the ION process control greenlet and are synchronized among all ION process aware listening endpoints.
 
+==== StreamPublisher
+
+Endpoint that publishes messages on a stream topic given a stream route expression.
+
+==== SteamSubscriber
+
+Endpoint that subscribes to messages on a stream topic given a stream route expression.
+
 === Advanced Endpoints
 
 ==== RPCClient
