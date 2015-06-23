@@ -33,6 +33,8 @@ It is possible to subscribe for a name and have it delivered to a private queue,
 
 The endpoint delivers received messages to a callback function. All callbacks are executing in the ION process control greenlet and are synchronized among all ION process aware listening endpoints.
 
+Message consumption and delivery can be disabled and reenabled as needed. The size of the message queue and the number of connected consumers can be inspected. 
+
 ==== ProvessEventSubscriber
 
 Special class of ProcessSubscriber that provides functions to subscribe to event messages only, with sophisticated matching patterns, e.g. by type, super type, origin code, sub type, origin type or combinations thereof.
@@ -69,3 +71,30 @@ Non ION process basic variant of a ProcessEventSubscriber.
 === Basic Endpoints
 
 These include BaseEndpoint, ListeningBaseEndpoint, SendingBaseEndpoint and others that are common base classes for more advanced endpoints. These are typically not used directly, but there existence is important, in particular when trying to understand the code.
+
+=== EndpointUnits
+
+Each endpoint supports interaction instances. Each such conversation is managed by an EndpointUnit of a type matching the endpoint type.
+
+=== Channel
+
+Channels are the pathways of communication with the message broker. Multiple channels are multiplexed over the same connection.
+Each standing message consumer has its own channel and other channels exist for specific purposes.
+
+Channel classes encapsulate the details of interacting with the message broker, which, given the asynchronous and distributed nature of the system, can be very complex. A channel implementation typically wraps a finite state machine, but provides a more application oriented view to the endpoint code. Errors are raised if the endpoint code does not use the channel according to the current state.
+
+Different channel implementations exist, e.g. for sending and receiving channels. The channel layer also performs some optimizations, such as pooling channels, such that they can be reused.
+
+=== Broker Interaction
+
+Mostly in form of mapping channel action primitives to a specific set of AMQP client library asynchronous functions. But not restricted to AMQP - could be ZeroMQ or other.
+
+=== Broker Connection
+
+This layer encapsulates a connection to a message broker or something similar.
+
+== Exchange Objects
+
+These are higher level conceptual entities that the endpoint layers can work with instead of directly providing names. They represent either consumers, or producers, or intermediate entities in the messaging process. E.g. the QueueExchangeName object can represent a queue with a given name and a set of bindings that can be consumed from.
+
+Besides participating as names in the endpoint layer, Exchange Objects can also be manipulated directly for greater control, e.g. adding or removing a queue binding, activating or deactivating message consumption etc.
