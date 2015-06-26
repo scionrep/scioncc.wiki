@@ -1,0 +1,21 @@
+=== 3.1, June 2015
+
+- Container can spawn multiple child processes
+- Includes a process management service with process dispatcher component
+
+=== 3.0, September 2014
+
+- Forked as ScionCC and added core services from OOI coi-services repository
+- Simplification and rework of many core classes
+- Included definitions into repository and removed all submodules
+- Ability to package as egg
+
+=== 2.0
+
+- Complete rewrite using gevent, YML interfaces
+- generate_interfaces and pycc
+
+=== 1.0
+
+- Container developed as ioncore-python
+- Based on Twisted and Google ProtocolBuffers
