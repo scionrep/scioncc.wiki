@@ -1,21 +1,29 @@
-=== 3.1, June 2015
+=== Release 3.1 (June 2015)
+* Container can spawn multiple child processes
+* Includes a process management service with process dispatcher component
 
-- Container can spawn multiple child processes
-- Includes a process management service with process dispatcher component
+=== Release 3.0 (September 2014)
 
-=== 3.0, September 2014
+* Forked as ScionCC and added core services from OOI coi-services repository
+* Simplification and rework of many core classes
+* Included definitions into repository and removed all submodules
+* Ability to package as egg
 
-- Forked as ScionCC and added core services from OOI coi-services repository
-- Simplification and rework of many core classes
-- Included definitions into repository and removed all submodules
-- Ability to package as egg
+=== Release 2.1
 
-=== 2.0
+* Datastore based on PostreSQL
 
-- Complete rewrite using gevent, YML interfaces
-- generate_interfaces and pycc
+=== Release 2.0
 
-=== 1.0
+* Named Pyon
+* Complete rewrite using gevent, YML interfaces
+* generate_interfaces and pycc
+* Datastore based on CouchDB
+* Resource registry, object store, directory, events store
+* Messaging subsystem with multiple patterns of interactions
 
-- Container developed as ioncore-python
-- Based on Twisted and Google ProtocolBuffers
+=== Release 1.0
+
+* Container developed as ioncore-python
+* Based on Twisted and Google ProtocolBuffers
+* Datastore based on Cassandra
