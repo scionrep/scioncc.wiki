@@ -1,3 +1,6 @@
+=== Release 3.2 (Q3/Q4 2015)
+* Transactions for the resource registry
+
 === Release 3.1 (June 2015)
 * Container can spawn multiple child processes
 * Includes a process management service with process dispatcher component
