@@ -1,5 +1,8 @@
-=== Release 3.2 (Q3/Q4 2015)
+=== Release 3.2 (Feb 2016)
 * Transactions for the resource registry
+* Revised package structure
+* Simplified agent process type
+* Data persistence, ingestion and retrieval capabilities
 
 === Release 3.1 (June 2015)
 * Container can spawn multiple child processes
