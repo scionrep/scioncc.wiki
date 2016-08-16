@@ -1,0 +1,15 @@
+== Data Agents
+Agents are responsible for querying some source of data, creating generic data packets from the sample data, and publishing this packets on ScionCC data streams
+
+== Data Streams
+Named topics on the messaging layer that agents can publish to and consumers can subscribe to. A typical consumer is the ingestion process that persists packets to disk to their respective dataset files. Each packet identifies the data source, timestamps, data content and contains an array of data samples encoded in binary storage format (numpy). Stream delivery semantics is FIFO with usually guaranteed exactly once delivery.
+
+The decision whether agents publish on common streams or on distinct streams depends on the intended parallelism. Given that consumers process a message at a time, it may be necessary to use multiple streams and multiple consumers in case of bottlenecks.
+
+== Ingestion
+Ingestion is a process configured with one or multiple streams. It opens a FIFO listener for each stream and then processes incoming messages sequentially in interleaved order within 1 processing thread. Ingestion receives generic data packets that identify the dataset. Based on the dataset resource information such as the dataset schema, ingestion can invoke the desired persister to write the data samples to disk.
+
+== HDF5 Persistence
+A common data persistence format is HDF5. The basic file format allows for the persistence of numpy tables on disk, arranged in hierarchical groups and associated with metadata attributes. Tables are of defined row data type and size, but can be resized as needed. HDF5 supports chunking to store the fragments of the table efficiently on disk.
+
+The HDF5 persister maintains each variable of the dataset schema in a different table. The "time" table contains the timestamps and all other tables must be co-indexed with the time table. Each table persists the data type specific for the variable.
