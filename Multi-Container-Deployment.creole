@@ -12,8 +12,17 @@ E.g. in the Amazon cloud, each AZ (availability zone) can provide its own load b
 
 The -mp start option enables a single pycc to spawn the requested number of child process containers and to terminate them when the parent container exits or gets terminated. This is the easiest way to start a multi-container system from 1 command line.
 
+{{{
+bin/pycc -mp 2 -r res/deploy/basic.yml
+}}}
+
 == Process Dispatcher
 
 The process dispatcher (PD) is a component running on some containers that can take the task of assigning processes to available containers based on current allocation and dispatch configuration. Among multiple PDs, one will assume the leadership role and dispatch scheduling requests. 
 
 Every container registers a container agent (CCA) that can receive commands to spawn and terminate a container process. The CCA also registers with the PD and provides regular heartbeats.
+
+=== Configuration
+
+{{{
+}}}
