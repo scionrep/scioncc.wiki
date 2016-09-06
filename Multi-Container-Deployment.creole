@@ -18,11 +18,30 @@ bin/pycc -mp 2 -r res/deploy/basic.yml
 
 == Process Dispatcher
 
-The process dispatcher (PD) is a component running on some containers that can take the task of assigning processes to available containers based on current allocation and dispatch configuration. Among multiple PDs, one will assume the leadership role and dispatch scheduling requests. 
+The process dispatcher (PD) is a component running on some containers that can take the task of assigning processes to available containers (aka execution engines, EE) based on current allocation and dispatch configuration. Among multiple PDs, one will assume the leadership role and dispatch scheduling requests. The PD has a defined start condition to make sure it starts when a sufficient number of containers are ready.
 
-Every container registers a container agent (CCA) that can receive commands to spawn and terminate a container process. The CCA also registers with the PD and provides regular heartbeats.
+Every container registers a container agent (CCA) that can receive commands to spawn and terminate a container process. The CCA also registers with the PD and provides regular heartbeats. Containers that share a common process allocation goal are called an execution engine (EE).
 
 === Configuration
 
+First configure the system's distributed setup, making sure that each container gets the configuration it needs. The most important config entries are:
+
 {{{
+container:
+  process:
+    use_process_dispatcher: True
+  execution_engine:
+    child_configs:
+      # Configure named EE profiles here
+}}}
+
+Also configure the process dispatcher itself and how it allocates new processes to containers (resp. execution engines). Only the containers that should run the PD should set it to enabled. In multi-process start mode, only the parent containers runs the PD.
+
+{{{
+service:
+  process_dispatcher:
+    enabled: True
+    engine:
+      dispatch_rules:
+        # Configure process to EE dispatch rules here
 }}}
