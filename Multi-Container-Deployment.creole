@@ -1,0 +1,19 @@
+== General
+
+All capability containers sharing the same sysname can communicate and interact as long as they are deployed using the same database and message broker. This is very useful for load balancing, high availability and scalability.
+
+== Independent Multi-AZ Deployment
+
+Containers that share a sysname and database but not a message broker can act as completely independent high available deployment.
+
+E.g. in the Amazon cloud, each AZ (availability zone) can provide its own load balancer, service gateway/containers and message broker. A shared RDS database in multi-AZ setup is available to each AZ within the same region, so persistent data is consistent throughout the system. If one AZ becomes unresponsive, requests can be processed fully independently by the other AZs.
+
+== Multiprocessing Start
+
+The -mp start option enables a single pycc to spawn the requested number of child process containers and to terminate them when the parent container exits or gets terminated. This is the easiest way to start a multi-container system from 1 command line.
+
+== Process Dispatcher
+
+The process dispatcher (PD) is a component running on some containers that can take the task of assigning processes to available containers based on current allocation and dispatch configuration. Among multiple PDs, one will assume the leadership role and dispatch scheduling requests. 
+
+Every container registers a container agent (CCA) that can receive commands to spawn and terminate a container process. The CCA also registers with the PD and provides regular heartbeats.
