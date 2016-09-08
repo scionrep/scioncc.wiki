@@ -45,3 +45,7 @@ service:
       dispatch_rules:
         # Configure process to EE dispatch rules here
 }}}
+
+=== Design
+
+See [[Process Dispatcher Design]] for details.
