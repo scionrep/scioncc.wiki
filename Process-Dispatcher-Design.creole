@@ -1,18 +1,28 @@
 == Overview
 
-The process dispatcher (PD) design is a mechanism to allocate processes reliably to available capability containers, based on container capacity and defined dispatch configuration rules.
+The process dispatcher (PD) design is a distributed mechanism to allocate processes reliably to available capability containers, based on container capacity and defined dispatch configuration rules. The design is scalable and robust to failures.
 
 == Process Dispatcher
 
 The PD is a distributed component within a ScionCC based system. Multiple PDs may exist. They employ a DB-based leader election algorithm to determine the leader. Others watch and standby to take over in case the leader disappears.
 
-The PD registers as listener to the PD command queue. This is the main entry point for process management commands, such as schedule or cancel a process, or execute a rel file.
+The PD registers as listener to the PD command queue. This is the main entry point for process management commands, such as schedule or cancel a process, or execute a rel file. The PD contains an engine that makes process allocation decisions, a registry with the latest container and process state, an aggregator that receives system diagnostics and updates the registry, and an executor that enacts engine decisions.
 
-The PD contains an aggregator, which receives state of health information from containers and their current process allocation.
+=== PD Registry
 
-The PD contains an engine that makes process allocation decisions.
+Maintains most current knowledge of available containers and their execution engine configuration, and keeps record of currently scheduled processes and their state.
 
-The PD contains a pool of executor workers to enact the engine decisions, such as actually spawning a process.
+=== PD Aggregator
+
+Subscribes to the container broadcast topic with state of health information from containers and their current process allocation. Also subscribes to process lifecycle events. Updates the PD registry.
+
+=== PD Engine
+
+Decision maker. Processes commands according to configured rules.
+
+=== PD Executor
+
+Manages a pool of workers that enact the engine decisions, such as actually spawning a process. Variants exist for a local executor (spawning processes locally for development purposes), and a global executor.
 
 == Container Agent
 
