@@ -23,11 +23,13 @@ open source under BSD license.
 * [[Resource Registry]]
 * [[Search and Query]] of resources, associations, events
 * [[Deployment]]
+* [[Multi Container Deployment]]
 * [[Extension]]
 * [[Roadmap]]
 * Implementation Details
 ** [[Messaging Design]]
 ** [[Process Design]]
+** [[Process Dispatcher Design]]
 
 === References
 
