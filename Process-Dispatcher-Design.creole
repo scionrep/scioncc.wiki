@@ -1,0 +1,23 @@
+== Overview
+
+The process dispatcher (PD) design is a mechanism to allocate processes reliably to available capability containers, based on container capacity and defined dispatch configuration rules.
+
+== Process Dispatcher
+
+The PD is a distributed component within a ScionCC based system. Multiple PDs may exist. They employ a DB-based leader election algorithm to determine the leader. Others watch and standby to take over in case the leader disappears.
+
+The PD registers as listener to the PD command queue. This is the main entry point for process management commands, such as schedule or cancel a process, or execute a rel file.
+
+The PD contains an aggregator, which receives state of health information from containers and their current process allocation.
+
+The PD contains an engine that makes process allocation decisions.
+
+The PD contains a pool of executor workers to enact the engine decisions, such as actually spawning a process.
+
+== Container Agent
+
+Each container has a CC Agent that can receive commands, primarily to spawn a process, terminate a process, or stop the container. The CC Agent also sends regular heartbeats with process allocation status to a PR broadcast queue.
+
+== PD Client
+
+This is a client code that abstracts requests to the PD command queue and potentially waiting for response.
